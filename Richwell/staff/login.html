@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Login – Campus Bites</title>
+  <link rel="icon" href="../images/richwell-shield.png" type="image/png">
+  <link rel="apple-touch-icon" href="../images/richwell-shield.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="login-page">
+  <main class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="../images/richwell-shield.png" alt="Richwell Colleges" class="login-logo">
+        <h1>Campus Bites</h1>
+        <p class="login-subtitle">Staff Panel Login</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required minlength="3" placeholder="Enter username" autofocus>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Enter password">
+        </div>
+        <p id="login-error" class="login-error" role="alert" style="display:none"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <p class="login-hint">Demo accounts: manager / manager123 · staff1 / staff1123</p>
+      <p class="login-hint"><a href="../index.html">← Back to home</a></p>
+    </div>
+  </main>
+  <script src="../js/data.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (CB.getStaffSession()) {
+      location.replace("orders.html");
+    }
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      if (!username || !password) {
+        errEl.textContent = "Username and password are required.";
+        errEl.style.display = "";
+        return;
+      }
+      if (CB.attemptLogin(username, password)) {
+        location.replace("orders.html");
+      } else {
+        errEl.textContent = "Invalid username or password.";
+        errEl.style.display = "";
+      }
+    });
+  </script>
+</body>
+</html>

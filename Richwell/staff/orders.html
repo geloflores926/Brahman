@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – Staff Panel</title>
+  <link rel="icon" href="../images/richwell-shield.png" type="image/png">
+  <link rel="apple-touch-icon" href="../images/richwell-shield.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="staff-dashboard">
+    <div class="staff-header">
+      <div class="staff-header-inner">
+        <div class="staff-header-brand">
+          <img src="../images/richwell-shield.png" alt="Richwell Colleges" class="logo-img staff-logo-img">
+          <h1>Richwell Colleges – Kitchen Panel</h1>
+        </div>
+        <nav class="staff-tabs">
+          <a href="orders.html" class="staff-tab active">Orders</a>
+          <a href="inventory.html" class="staff-tab">Inventory</a>
+          <a href="sales.html" class="staff-tab" data-role="manager-only">Sales History</a>
+          <a href="menu.html" class="staff-tab" data-role="manager-only">Menu Management</a>
+          <a href="display.html" class="staff-tab" target="_blank">Digital Screen</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stats-row" id="stats-row"></div>
+      <div id="tab-orders" class="staff-section active">
+        <div class="staff-section-heading">
+          <div>
+            <h2>Orders</h2>
+            <p class="section-subtitle">Manage incoming cafeteria orders</p>
+          </div>
+        </div>
+        <div class="staff-order-tools">
+          <input type="search" id="order-search" class="staff-search" placeholder="Search orders...">
+          <select id="order-status-filter" class="staff-filter">
+            <option value="all">All statuses</option>
+            <option value="awaiting-payment">Awaiting Payment</option>
+            <option value="preparing">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="denied">Denied</option>
+            <option value="no-show">No-show</option>
+          </select>
+        </div>
+        <div id="orders-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/staff.js"></script>
+</body>
+</html>

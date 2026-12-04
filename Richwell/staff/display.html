@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Display – Campus Bites</title>
+  <link rel="icon" href="../images/richwell-shield.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body.display-page { background: #0f172a; color: #f1f5f9; margin: 0; font-family: system-ui, sans-serif; }
+    .display-header { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 2rem; background: #1e293b; border-bottom: 3px solid #f59e0b; }
+    .display-header img { height: 48px; width: auto; }
+    .display-header h1 { margin: 0; font-size: 1.75rem; }
+    .display-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 1.5rem 2rem; min-height: calc(100vh - 90px); }
+    .display-col h2 { margin: 0 0 1rem; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .display-col.preparing h2 { color: #38bdf8; }
+    .display-col.ready h2 { color: #4ade80; }
+    .display-numbers { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .display-num { font-size: 2.5rem; font-weight: 800; background: #1e293b; border-radius: 12px; padding: 0.75rem 1.25rem; min-width: 5rem; text-align: center; }
+    .display-num.ready { background: #166534; color: #bbf7d0; }
+    .display-empty { opacity: 0.5; font-size: 1.1rem; }
+    @media (max-width: 700px) { .display-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="display-page">
+  <header class="display-header">
+    <img src="../images/richwell-shield.png" alt="Richwell">
+    <h1>Campus Bites – Now Serving</h1>
+  </header>
+  <div class="display-grid">
+    <section class="display-col preparing">
+      <h2>Preparing</h2>
+      <div id="display-preparing" class="display-numbers"></div>
+    </section>
+    <section class="display-col ready">
+      <h2>Ready for Pickup</h2>
+      <div id="display-ready" class="display-numbers"></div>
+    </section>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    function renderDisplay() {
+      const orders = CB.getOrders();
+      const preparing = orders.filter(o => (o.status || "") === "preparing");
+      const ready = orders.filter(o => (o.status || "") === "ready");
+      const prepEl = document.getElementById("display-preparing");
+      const readyEl = document.getElementById("display-ready");
+      prepEl.innerHTML = preparing.length
+        ? preparing.map(o => `<div class="display-num">${o.id}</div>`).join("")
+        : `<p class="display-empty">No orders preparing</p>`;
+      readyEl.innerHTML = ready.length
+        ? ready.map(o => `<div class="display-num ready">${o.id}</div>`).join("")
+        : `<p class="display-empty">No orders ready</p>`;
+    }
+    renderDisplay();
+    setInterval(renderDisplay, 3000);
+  </script>
+</body>
+</html>

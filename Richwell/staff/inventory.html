@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory – Staff Panel</title>
+  <link rel="icon" href="../images/richwell-shield.png" type="image/png">
+  <link rel="apple-touch-icon" href="../images/richwell-shield.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="staff-dashboard">
+    <div class="staff-header">
+      <div class="staff-header-inner">
+        <div class="staff-header-brand">
+          <img src="../images/richwell-shield.png" alt="Richwell Colleges" class="logo-img staff-logo-img">
+          <h1>Richwell Colleges – Kitchen Panel</h1>
+        </div>
+        <nav class="staff-tabs">
+          <a href="orders.html" class="staff-tab">Orders</a>
+          <a href="inventory.html" class="staff-tab active">Inventory</a>
+          <a href="sales.html" class="staff-tab" data-role="manager-only">Sales History</a>
+          <a href="menu.html" class="staff-tab" data-role="manager-only">Menu Management</a>
+          <a href="display.html" class="staff-tab" target="_blank">Digital Screen</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container">
+      <div class="staff-section-heading">
+        <div>
+          <h2>Inventory</h2>
+          <p class="section-subtitle">Update stock levels for each item</p>
+        </div>
+      </div>
+      <div id="inventory-list"></div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/staff.js"></script>
+</body>
+</html>
