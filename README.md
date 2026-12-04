@@ -1,2 +1,0 @@
-# Brahman
-School Canteen
